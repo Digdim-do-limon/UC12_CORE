@@ -41,15 +41,11 @@ As mensagens de lote concluído aparecem após os itens 5, 10, 15, 20 e 25. */
 
 public class aula10atividade2 {
     public static void main(String[] args) {
-
-        for(int i = 1; i <= 25; i++) {
-
-            System.out.println( "MONITOR-00" + i);
-
-            if(i % 5 == 0) {
+        for (int i = 1; i <= 25; i++) {
+            System.out.printf("MONITOR-%03d%n", i);
+            if (i % 5 == 0) {
                 System.out.println("LOTE CONCLUÍDO");
             }
-            system.out.println("");
         }
     }
 }
