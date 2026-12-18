@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AULA 21 - EXERCÍCIOS PRÁTICOS 15 E 16 + DESAFIO INTERMEDIÁRIO
+  Projeto Java Maven (15) com a dependência do MySQL Connector/J (16).
+  Coordenadas oficiais: com.mysql:mysql-connector-j. A versão abaixo é
+  a do exemplo do PDF; se o laboratório usar outra versão compatível,
+  ajuste conforme o repositório Maven e o JDK instalado.
+  Nenhuma credencial fica neste arquivo: usuário e senha vêm das
+  variáveis de ambiente DB_USER e DB_PASSWORD.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>techstore</groupId>
+    <artifactId>techstore-aula21</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+    </properties>
+
+    <dependencies>
+        <!-- Driver JDBC do MySQL: implementa a comunicação com o servidor.
+             Sem ele, o DriverManager não encontra implementação para a
+             URL jdbc:mysql ("No suitable driver"). -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>26.10</version>
+        </dependency>
+    </dependencies>
+</project>
