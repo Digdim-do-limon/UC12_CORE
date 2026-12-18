@@ -26,27 +26,27 @@ Nesta aula começou a Programação Orientada a Objetos (POO): em vez de variáv
 
 ## Exercícios práticos (01 a 10)
 
-- **Produto.java** — Exercício 01 (criar a classe `Produto`) e Exercício 02 (adicionar três atributos: `nome`, `preco`, `estoque`). **Arquivo em andamento**: ainda falta fechar a classe direito (tem uma chave `}` a mais) e, nos próximos passos, ele deve ganhar encapsulamento, construtor e getters/setters como o `Cliente`.
-  - 💡 Como fazer: pense na classe como um molde — dentro dela você declara os atributos que todo produto tem, sem dar valor ainda: `String nome; double preco; int estoque;`. Os valores vêm depois, quando forem criados os objetos. Para deixar igual ao exemplo completo do material: atributos `private`, um construtor `Produto(String nome, double preco, int estoque)` com `this.` em cada um, e `get...`/`set...` para cada atributo.
+- **Produto.java** — Exercício 01 (criar a classe `Produto`) e Exercício 02 (adicionar três atributos: `nome`, `preco`, `estoque`), já no padrão completo do material: atributos `private` (encapsulamento), construtor, getters e setters, como o `Cliente`, além dos métodos de comportamento `vender()`, `reporEstoque()` e `exibirInformacoes()`.
+  - 💡 Como fazer: pense na classe como um molde — dentro dela você declara os atributos que todo produto tem, sem dar valor ainda: `private String nome; private double preco; private int estoque;`. Os valores vêm depois, quando forem criados os objetos. Para deixar igual ao exemplo completo do material: um construtor `Produto(String nome, double preco, int estoque)` com `this.` em cada um, e `get...`/`set...` para cada atributo.
 - **Cliente.java** — Exercícios 04 a 08: criar a classe `Cliente` com quatro atributos (`nome`, `email`, `telefone`, `cpf`, conforme a modelagem da TechStore do material), construtor, getters e setters. Também é a Atividade Integradora 02 (Modelagem da Classe Cliente).
   - 💡 Como fazer: atributos `private` para encapsular; construtor com o mesmo nome da classe recebendo os quatro dados e usando `this.nome = nome;` etc.; um `get...` retornando cada atributo e um `set...` recebendo o novo valor. O método `exibirInformacoes()` mostra os dados do cliente.
 - **Main.java** — Exercício 03 (criar dois objetos `Produto`), Exercício 09 (instanciar três clientes) e Exercício 10 (exibir as informações), além de testar getter/setter e montar os pedidos dos desafios.
-  - 💡 Como fazer: objeto se cria com `new`: `Produto p = new Produto();` e depois `p.nome = "Mouse";` (o Produto ainda não tem construtor, então os atributos são preenchidos um a um). Já o cliente nasce pronto: `Cliente c = new Cliente("João", "joao@email.com", "51 99999-0001", "111.111.111-11");`. Para alterar/ler dado encapsulado, use `c.setTelefone(...)` e `c.getTelefone()`.
+  - 💡 Como fazer: objeto se cria com `new` e já nasce pronto pelo construtor: `Produto p = new Produto("Mouse Gamer", 149.90, 20);` e `Cliente c = new Cliente("João", "joao@email.com", "51 99999-0001", "111.111.111-11");`. Para alterar/ler dado encapsulado, use os setters e getters, ex.: `c.setTelefone(...)` e `c.getTelefone()`, `p.getNome()` e `p.getPreco()`.
 
 ## Atividades integradoras
 
-- **Atividade 01 — Modelagem da Classe Produto**: é o `Produto.java` (em andamento, ver acima).
-  - 💡 Como fazer: molde com os atributos do produto; o passo seguinte é encapsular (`private`) e adicionar construtor + getters/setters, igual ao `Cliente`.
+- **Atividade 01 — Modelagem da Classe Produto**: é o `Produto.java`.
+  - 💡 Como fazer: molde com os atributos do produto (`nome`, `preco`, `estoque`), encapsulados com `private`, construtor e getters/setters, igual ao `Cliente`.
 - **Atividade 02 — Modelagem da Classe Cliente**: é o `Cliente.java`.
   - 💡 Como fazer: quatro atributos privados, construtor, getters, setters e um método para exibir as informações.
 - **Pedido.java** — Atividade 03, Modelagem da Classe Pedido: atributos `numero`, `cliente`, `produto` e `valor`, com construtor, getters, setters e `exibirResumo()`.
-  - 💡 Como fazer: o segredo é o relacionamento — `cliente` e `produto` não são textos, são objetos (`private Cliente cliente; private Produto produto;`). O `valor` é calculado no construtor a partir do preço do produto. Como o `Produto` ainda não tem getters, o preço é lido direto (`produto.preco`); quando ele ganhar `getPreco()`, é só trocar.
+  - 💡 Como fazer: o segredo é o relacionamento — `cliente` e `produto` não são textos, são objetos (`private Cliente cliente; private Produto produto;`). O `valor` é calculado no construtor a partir do preço do produto, lido pelo getter (`produto.getPreco()`), já que os atributos do `Produto` são encapsulados.
 
 ## Desafios
 
-- **Desafio Intermediário — Modelando a TechStore** (criar `Produto` e `Cliente` com construtores, getters e setters): o `Cliente.java` já está completo nesse padrão e o `Main.java` demonstra o uso; falta aplicar o mesmo padrão no `Produto.java`, que está em andamento.
-  - 💡 Como fazer: copie a estrutura do `Cliente` para o `Produto` — atributos `private`, construtor com `this.`, getters e setters — e ajuste o `Main`/`Pedido` para criar produto com `new Produto("Mouse Gamer", 149.90, 20)` e ler com `getNome()`/`getPreco()`.
-- **Desafio Avançado — Mini Domínio da TechStore** (criar `Produto`, `Cliente` e `Pedido`, modelar relacionamentos e documentar decisões): feito com `Cliente.java` + `Pedido.java` + `Main.java` (o `Produto.java` é a parte em andamento). As decisões de modelagem estão documentadas em comentário no topo do `Pedido.java`: o pedido guarda os objetos Cliente/Produto (não textos soltos), o valor vem do preço do produto e os atributos são encapsulados.
+- **Desafio Intermediário — Modelando a TechStore** (criar `Produto` e `Cliente` com construtores, getters e setters): feito — `Produto.java` e `Cliente.java` estão completos nesse padrão e o `Main.java` demonstra o uso.
+  - 💡 Como fazer: a estrutura é a mesma nas duas classes — atributos `private`, construtor com `this.`, getters e setters. No `Main`, o produto é criado com `new Produto("Mouse Gamer", 149.90, 20)` e lido com `getNome()`/`getPreco()`.
+- **Desafio Avançado — Mini Domínio da TechStore** (criar `Produto`, `Cliente` e `Pedido`, modelar relacionamentos e documentar decisões): feito com `Produto.java` + `Cliente.java` + `Pedido.java` + `Main.java`. As decisões de modelagem estão documentadas em comentário no topo do `Pedido.java`: o pedido guarda os objetos Cliente/Produto (não textos soltos), o valor vem do preço do produto e os atributos são encapsulados.
   - 💡 Como fazer: pense primeiro nas entidades do mundo real e em como elas se ligam ("um pedido tem um cliente e um produto"), depois escreva as classes. Documentar a decisão em comentário conta como evidência do desafio.
 
 ## Material de apoio: introdução à POO (slides)

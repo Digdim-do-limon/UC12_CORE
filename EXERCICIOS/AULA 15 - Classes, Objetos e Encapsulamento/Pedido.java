@@ -14,16 +14,10 @@
  *   Isso e o relacionamento entre classes: um pedido "tem um"
  *   cliente e "tem um" produto.
  * - O valor do pedido e o preco do produto no momento da compra,
- *   por isso ele e calculado no construtor a partir de produto.preco.
+ *   por isso ele e calculado no construtor a partir de
+ *   produto.getPreco().
  * - Atributos private com getters/setters (encapsulamento),
  *   igual a classe Cliente.
- *
- * OBS.: a classe Produto (exercicios 01 e 02) ainda esta em
- * andamento e por enquanto tem os atributos nome/preco/estoque
- * acessiveis diretamente, sem construtor e sem getters. Por isso
- * aqui lemos produto.nome e produto.preco direto. Quando o Produto
- * ganhar construtor e getters (como o Cliente), e so trocar para
- * produto.getNome() e produto.getPreco().
  */
 public class Pedido {
 
@@ -38,7 +32,7 @@ public class Pedido {
         this.numero = numero;
         this.cliente = cliente;
         this.produto = produto;
-        this.valor = produto.preco; // valor = preco do produto comprado
+        this.valor = produto.getPreco(); // valor = preco do produto comprado
     }
 
     // Getters
@@ -69,7 +63,7 @@ public class Pedido {
 
     public void setProduto(Produto produto) {
         this.produto = produto;
-        this.valor = produto.preco; // se trocar o produto, o valor acompanha
+        this.valor = produto.getPreco(); // se trocar o produto, o valor acompanha
     }
 
     public void setValor(double valor) {
@@ -81,7 +75,7 @@ public class Pedido {
     public void exibirResumo() {
         System.out.println("Pedido numero: " + numero);
         System.out.println("Cliente: " + cliente.getNome());
-        System.out.println("Produto: " + produto.nome);
+        System.out.println("Produto: " + produto.getNome());
         System.out.println("Valor: R$ " + valor);
     }
 }

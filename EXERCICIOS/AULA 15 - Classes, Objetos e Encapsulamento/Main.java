@@ -12,28 +12,19 @@
  * criamos os objetos a partir das classes Produto, Cliente e Pedido.
  * Classe = molde. Objeto = item concreto criado a partir do molde.
  *
- * OBS.: o Produto.java ainda esta em andamento (exercicios 01 e 02):
- * ele tem os atributos nome/preco/estoque, mas ainda nao tem
- * construtor nem getters/setters. Por isso os objetos Produto sao
- * criados com "new Produto()" e os atributos preenchidos um a um.
- * O Cliente ja esta completo (construtor + getters/setters), entao
- * ele e criado passando os dados direto no construtor.
+ * Produto e Cliente ja estao completos (construtor + getters/setters),
+ * entao os objetos sao criados passando os dados direto no construtor
+ * e os atributos sao lidos/alterados pelos getters e setters.
  */
 public class Main {
 
     public static void main(String[] args) {
 
         // ===== Exercicio 03: dois objetos Produto =====
-        // Mesmo molde (classe Produto), valores diferentes em cada objeto
-        Produto produto1 = new Produto();
-        produto1.nome = "Mouse Gamer";
-        produto1.preco = 149.90;
-        produto1.estoque = 20;
-
-        Produto produto2 = new Produto();
-        produto2.nome = "Teclado Mecanico";
-        produto2.preco = 299.90;
-        produto2.estoque = 15;
+        // Mesmo molde (classe Produto), valores diferentes em cada objeto.
+        // Com construtor, os dados ja entram na criacao do objeto.
+        Produto produto1 = new Produto("Mouse Gamer", 149.90, 20);
+        Produto produto2 = new Produto("Teclado Mecanico", 299.90, 15);
 
         // ===== Exercicio 09: tres clientes instanciados =====
         // Com construtor, os dados ja entram na criacao do objeto
@@ -43,8 +34,8 @@ public class Main {
 
         // ===== Exercicio 10: exibir informacoes =====
         System.out.println("=== PRODUTOS ===");
-        System.out.println("Produto: " + produto1.nome + " | Preco: R$ " + produto1.preco + " | Estoque: " + produto1.estoque);
-        System.out.println("Produto: " + produto2.nome + " | Preco: R$ " + produto2.preco + " | Estoque: " + produto2.estoque);
+        System.out.println("Produto: " + produto1.getNome() + " | Preco: R$ " + produto1.getPreco() + " | Estoque: " + produto1.getEstoque());
+        System.out.println("Produto: " + produto2.getNome() + " | Preco: R$ " + produto2.getPreco() + " | Estoque: " + produto2.getEstoque());
 
         System.out.println("\n=== CLIENTES ===");
         cliente1.exibirInformacoes();
